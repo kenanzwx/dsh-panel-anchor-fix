@@ -4,6 +4,14 @@
   "description": "Keeps the composer statistics popovers anchored above the bottom bar while the conversation scrolls or the window is resized.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kenanzwx/dsh-panel-anchor-fix.git"
+  },
+  "homepage": "https://github.com/kenanzwx/dsh-panel-anchor-fix#readme",
+  "bugs": {
+    "url": "https://github.com/kenanzwx/dsh-panel-anchor-fix/issues"
+  },
   "keywords": [
     "dsh",
     "dsh-plugin",
