@@ -1,10 +1,14 @@
 # dsh-panel-anchor-fix
 
-修复 DSH 对话窗口底部输入区那三个统计弹窗（**会话统计 / Token 用量 / 上下文已用**）的定位——它们会随对话自动滚动一路向上漂移，窗口缩放或最大化后还会落到错误位置。
+**中文说明**：修复 DSH 对话窗口底部输入区那三个统计弹窗（**会话统计 / Token 用量 / 上下文已用**）的定位——它们会随对话自动滚动一路向上漂移，窗口缩放或最大化后还会落到错误位置。
 
-原因是这些弹窗挂在`document.body`上、用 CSS anchor positioning 定位，而锚点位于对话滚动容器的 sticky 输入区里，Chromium 会按锚点的**未吸顶位置**解析，于是弹窗把滚动量算进了自己的坐标。插件只要看到有弹窗打开，就用触发按钮的实时位置重新摆放：底边距触发按钮 8px、左边跟随并留 12px 边距、高度取上方剩余空间；只处理从输入区停靠栏开出来的面板，单条消息的面板保持原生行为，没有弹窗时不做任何事。
+原因是这些弹窗挂在页面根节点（document.body）上，用 CSS anchor positioning 定位，而锚点位于对话滚动容器的 sticky 输入区里，Chromium 会按锚点的**未吸顶位置**解析，于是弹窗把滚动量算进了自己的坐标。插件只要看到有弹窗打开，就用触发按钮的实时位置重新摆放：底边距触发按钮 8px、左边跟随并留 12px 边距、高度取上方剩余空间；只处理从输入区停靠栏开出来的面板，单条消息的面板保持原生行为，没有弹窗时不做任何事。
 
-无配置项，不读不写任何数据，只改布局；仅作用于 Web/Desktop 客户端，终端界面里没有可看的东西。安装：DSH 里「插件 → 添加插件」选这个仓库，或 `dsh plugin --profile desktop add dsh-panel-anchor-fix`。
+无配置项，不读不写任何数据，只改布局；仅作用于 Web/Desktop 客户端，终端界面里没有可看的东西。安装方式：在 DSH 里打开「插件 → 添加插件」选中这个仓库，或在终端执行：
+
+```sh
+dsh plugin --profile desktop add dsh-panel-anchor-fix
+```
 
 Keeps the composer statistics popovers anchored above the bottom bar — they no longer drift upward while the conversation scrolls or land in the wrong place after the window is resized.
 
