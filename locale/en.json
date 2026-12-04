@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Composer panel anchor fix",
+    "description": "Keeps the session stats, token usage and context occupancy popovers fixed above the composer instead of drifting upward while the conversation scrolls or the window is resized. Only the panels opened from the composer dock are re-placed; per-message panels keep their native behaviour. Web/Desktop client only, no configuration."
+  }
+}
